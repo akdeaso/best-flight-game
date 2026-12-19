@@ -15,7 +15,8 @@ const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 const statusEl = document.getElementById('status');
 const params = new URLSearchParams(location.search);
-const seed = Number(params.get('seed') || 7);
+const rawSeed = Number(params.get('seed') || 7);
+const seed = Number.isFinite(rawSeed) ? Math.trunc(rawSeed) : 7;
 const shot = params.get('shot');
 
 let W = 1280, H = 800;
